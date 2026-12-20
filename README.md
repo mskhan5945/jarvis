@@ -12,6 +12,12 @@ function say(words) {
 }
 function answer(q) {
   if (q.includes("hello")) say("Hello Khan. How can I help?");
+     else if (q.includes("duct") || q.includes("duck")) {
+    const pricePerPound = ; // change this number
+    const n = q.replace(/,/g, "").match(/\d+(\.\d+)?/);
+    if (n) say(n[0] + " pounds of duct is about " + (n[0] * pricePerPound).toLocaleString() + " dollars");
+    else say("Tell me how many pounds");
+  } 
   else if (q.includes("time")) say("It is " + new Date().toLocaleTimeString());
   else if (q.includes("date")) say("Today is " + new Date().toDateString());
   else if (q.includes("youtube")) { say("Opening YouTube"); location.href = "https://www.youtube.com"; }
